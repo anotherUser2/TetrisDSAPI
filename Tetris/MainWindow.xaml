@@ -1,0 +1,113 @@
+﻿<Window x:Class="Tetris.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Тетрис"
+        Width="520" Height="700"
+        Background="#12121A"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        PreviewKeyUp="Window_PreviewKeyUp">
+
+    <Window.Resources>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#7A7A9A"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="Value" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#E8E8F5"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Игровое поле -->
+        <Border Grid.Column="0"
+                Background="#0A0A12"
+                BorderBrush="#262636"
+                BorderThickness="1"
+                Padding="4">
+            <Grid>
+                <Canvas x:Name="BoardCanvas"/>
+                <TextBlock x:Name="OverlayText"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           TextAlignment="Center"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Foreground="#E8E8F5"
+                           Background="#E60A0A12"
+                           Padding="18,10"
+                           Visibility="Collapsed"/>
+            </Grid>
+        </Border>
+
+        <!-- Панель информации -->
+        <StackPanel Grid.Column="1" Margin="16,0,0,0">
+
+            <TextBlock Text="СЛЕДУЮЩАЯ" Style="{StaticResource Label}"/>
+            <Border Background="#0A0A12" BorderBrush="#262636" BorderThickness="1"
+                    Margin="0,6,0,12" Width="104" Height="104" HorizontalAlignment="Left">
+                <Canvas x:Name="NextCanvas" Width="104" Height="104"/>
+            </Border>
+
+            <TextBlock Text="ХРАНИЛИЩЕ (C)" Style="{StaticResource Label}"/>
+            <Border Background="#0A0A12" BorderBrush="#262636" BorderThickness="1"
+                    Margin="0,6,0,14" Width="104" Height="104" HorizontalAlignment="Left">
+                <Canvas x:Name="HoldCanvas" Width="104" Height="104"/>
+            </Border>
+
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Grid.Column="0">
+                    <TextBlock Text="СЧЁТ" Style="{StaticResource Label}"/>
+                    <TextBlock x:Name="ScoreText" Text="0" Style="{StaticResource Value}"/>
+                </StackPanel>
+                <StackPanel Grid.Row="0" Grid.Column="1">
+                    <TextBlock Text="ЛИНИИ" Style="{StaticResource Label}"/>
+                    <TextBlock x:Name="LinesText" Text="0" Style="{StaticResource Value}"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,8,0,0">
+                    <TextBlock Text="УРОВЕНЬ" Style="{StaticResource Label}"/>
+                    <TextBlock x:Name="LevelText" Text="1" Style="{StaticResource Value}"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,8,0,0">
+                    <TextBlock Text="РЕКОРД" Style="{StaticResource Label}"/>
+                    <TextBlock x:Name="HighScoreText" Text="0" Style="{StaticResource Value}"/>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock x:Name="BombsText" Text="БОМБА (B): 1"
+                       Foreground="#F0C040" FontSize="12" FontWeight="SemiBold"
+                       Margin="0,0,0,6"/>
+
+            <TextBlock x:Name="SoundText" Text="Звук: вкл (M)"
+                       Foreground="#6A6A8A" FontSize="11"
+                       Margin="0,0,0,10"/>
+
+            <Button Content="Настройки поля"
+                    Click="Settings_Click"
+                    Margin="0,0,0,12"/>
+
+            <TextBlock FontSize="11"
+                       Foreground="#6A6A8A"
+                       LineHeight="17"
+                       Text="← →  — движение&#x0a;↓  — ускорить&#x0a;↑ / X — поворот&#x0a;Z  — поворот назад&#x0a;Пробел — сброс&#x0a;C  — хранилище&#x0a;B  — бомба&#x0a;P — пауза,  R — заново"/>
+        </StackPanel>
+    </Grid>
+</Window>
