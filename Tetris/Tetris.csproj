@@ -2,13 +2,18 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net9.0-windows</TargetFramework>
+    <TargetFramework>net11.0-windows7.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
 	<RootNamespace>Tetris</RootNamespace>
 	<AssemblyName>Tetris</AssemblyName>
 	<LangVersion>latest</LangVersion>
+	<ApplicationIcon>computers018.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="computers018.ico" />
+  </ItemGroup>
 
 </Project>
